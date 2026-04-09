@@ -79,6 +79,18 @@
         const btn = document.getElementById('playBtn');
         const closeBtn = document.getElementById('closeBtn');
 
+        function startRadio() {
+            audio.play().then(() => {
+                btn.innerText = 'PAUSE';
+                btn.style.background = '#e74c3c';
+            }).catch(error => {
+                console.error("Erro no autoplay:", error);
+            });
+        }
+
+        // Executa assim que a página for carregada
+        window.onload = startRadio;
+
         btn.onclick = () => {
             if (audio.paused) {
                 audio.play();

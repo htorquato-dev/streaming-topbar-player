@@ -1,5 +1,8 @@
+if (require('electron-squirrel-startup')) app.quit();
 const { app, BrowserWindow, screen, ipcMain, Tray, Menu } = require('electron');
 const path = require('path');
+
+app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 
 function createWindow() {
   const { width: screenWidth } = screen.getPrimaryDisplay().workAreaSize;
@@ -36,10 +39,10 @@ app.whenReady().then(() => {
 
     // 3. Criar um Menu de contexto (botão direito no ícone)
     const contextMenu = Menu.buildFromTemplate([
-        { label: 'Minha Rádio', enabled: false }, // Um título desativado
+        { label: 'One World Radio', enabled: true }, // Um título desativado
         { type: 'separator' },
         { 
-            label: 'Exibir/Esconder Barra', 
+            label: 'Exibir/Esconder', 
             click: () => {
                 const win = BrowserWindow.getAllWindows()[0];
                 win.isVisible() ? win.hide() : win.show();
