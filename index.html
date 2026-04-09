@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8"> 
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: rgba(30, 30, 30, 0.9); /* Fundo escuro semi-transparente */
+            color: white;
+            font-family: sans-serif;
+            display: flex;
+            align-items: center;
+            height: 40px;
+            overflow: hidden;
+            border-bottom: 1px solid #444;
+
+            border-radius: 0 0 15px 15px; /* Arredonda apenas os cantos de baixo */
+            border: 1px solid #444;
+            border-top: none;
+
+            /* Faz com que a barra seja arrastável */
+            -webkit-app-region: drag; 
+        }
+
+        .controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 15px;
+            /* Impede que o botão seja arrastável para permitir o clique */
+            -webkit-app-region: no-drag; 
+        }
+
+        button {
+            background: #1db954;
+            border: none;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .info {
+            margin-left: 20px;
+            font-size: 13px;
+        }
+
+        .close-style {
+        background: transparent !important;
+        color: #888 !important;
+        margin-left: 10px;
+        font-weight: bold;
+        transition: color 0.2s;
+        }
+
+        .close-style:hover {
+            color: #ff4d4d !important; /* Vermelho ao passar o mouse */
+        }
+
+        /* Garante que o botão responda ao clique e não ao arraste da barra */
+        #closeBtn {
+            -webkit-app-region: no-drag;
+        }
+    </style>
+</head>
+<body>
+    <div class="controls">
+        <button id="playBtn">PLAY</button>
+        <div class="info">Tomorrowland - One World Rádio - Transmitindo...</div>
+            <audio id="radioPlayer" src="https://playerservices.streamtheworld.com/api/livestream-redirect/OWR_INTERNATIONAL.mp3"></audio>
+        </div>
+        <!-- <button id="closeBtn" class="close-style">✕</button> -->
+    </div>
+    <script>
+        const { ipcRenderer } = require('electron');
+        const audio = document.getElementById('radioPlayer');
+        const btn = document.getElementById('playBtn');
+        const closeBtn = document.getElementById('closeBtn');
+
+        btn.onclick = () => {
+            if (audio.paused) {
+                audio.play();
+                btn.innerText = 'PAUSE';
+                btn.style.background = '#e74c3c';
+            } else {
+                audio.pause();
+                btn.innerText = 'PLAY';
+                btn.style.background = '#1db954';
+            }
+        };
+
+        closeBtn.onclick = () => {
+            ipcRenderer.send('close-app');
+        };
+    </script>
+</body>
+</html>
